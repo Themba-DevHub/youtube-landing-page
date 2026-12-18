@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://www.youtube.com/s/desktop/favicon.ico">
+    <title>YouTube</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="style.css">
+    <!-- Apply the saved theme before the page draws, so there's no white flash -->
+    <script>
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body>
+    <!-- This is the navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="material-symbols-outlined menu-icon" id="menuBtn">menu</span>
+            <div class="logo" aria-label="YouTube home">
+                <svg class="logo-icon" viewBox="0 0 28 20" aria-hidden="true">
+                    <rect width="28" height="20" rx="5" fill="#ff0000"></rect>
+                    <path d="M11 5.5v9l8-4.5z" fill="#ffffff"></path>
+                </svg>
+                <span class="logo-text">YouTube</span>
+            </div>
+        </div>
+
+        <!-- This is the search bar -->
+        <div class="search-bar">
+            <span class="material-symbols-outlined search-back" id="searchBack">arrow_back</span>
+            <form id="searchForm">
+                <input type="text" placeholder="Search" id="searchInput">
+                <span class="material-symbols-outlined clear-icon" id="searchClear" hidden>close</span>
+                <button class="search-button">
+                    <span class="material-symbols-outlined search-icon">search</span>
+                </button>
+            </form>
+            <span class="material-symbols-outlined voice-icon">mic</span>
+        </div>
+
+        <div class="navbar-icons">
+            <span class="material-symbols-outlined mobile-search" id="mobileSearch">search</span>
+            <span class="material-symbols-outlined" id="themeToggle" title="Toggle dark mode">dark_mode</span>
+            <span class="material-symbols-outlined hide-on-phone">video_call</span>
+            <span class="material-symbols-outlined hide-on-phone">apps</span>
+            <span class="material-symbols-outlined">notifications</span>
+            <div class="avatar">T</div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- This is the main body -->
+    <div class="mainbody">
+
+        <!-- This is the sidebar -->
+        <div class="categories" id="sidebar">
+            <div class="category-section">
+                <span class="category active" id="navHome">
+                    <span class="material-symbols-outlined">home</span>Home
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">explore</span>Explore
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">subscriptions</span>Subscriptions
+                </span>
+            </div>
+
+            <div class="category-section">
+                <span class="category">
+                    <span class="material-symbols-outlined">video_library</span>Library
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">history</span>History
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">slideshow</span>Your videos
+                </span>
+                <span class="category" id="navWatchLater">
+                    <span class="material-symbols-outlined">schedule</span>Watch later
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">thumb_up</span>Liked videos
+                </span>
+            </div>
+
+            <div class="category-section full-only">
+                <h4 class="section-title">SUBSCRIPTIONS</h4>
+                <span class="category">
+                    <span class="channel-icon" style="background: #e53935;">Z</span>Zaio
+                </span>
+                <span class="category">
+                    <span class="channel-icon" style="background: #1e88e5;">F</span>freeCodeCamp
+                </span>
+                <span class="category">
+                    <span class="channel-icon" style="background: #43a047;">T</span>Traversy Media
+                </span>
+                <span class="category">
+                    <span class="channel-icon" style="background: #8e24aa;">F</span>Fireship
+                </span>
+            </div>
+
+            <div class="category-section full-only">
+                <span class="category">
+                    <span class="material-symbols-outlined">settings</span>Settings
+                </span>
+                <span class="category">
+                    <span class="material-symbols-outlined">help</span>Help
+                </span>
+            </div>
+
+            <!-- This is the footer of the sidebar -->
+            <div class="sidebar-footer full-only">
+                <p>About Press Copyright Contact us Creators Advertise Developers</p>
+                <p>Terms Privacy Policy &amp; Safety How YouTube works</p>
+                <p class="copyright">© 2026 Themba Mahlangu</p>
+            </div>
+        </div>
+
+        <!-- This is the videos section -->
+        <div class="videos">
+            <div class="chips">
+                <button class="chip active" data-filter="all">All</button>
+                <button class="chip" data-filter="html-css">HTML &amp; CSS</button>
+                <button class="chip" data-filter="javascript">JavaScript</button>
+                <button class="chip" data-filter="react">React</button>
+                <button class="chip" data-filter="node">Node.js</button>
+                <button class="chip" data-filter="python">Python</button>
+                <button class="chip" data-filter="git">Git</button>
+            </div>
+
+            <!-- Shows "Watch later (N)" when the Watch later list is open -->
+            <h2 class="list-heading" id="listHeading" hidden></h2>
+
+            <div class="video-grid">
+
+                <div class="video" data-category="html-css">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/UB1O30fR-EE/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">12:36</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #e53935;">Z</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">HTML Crash Course For Absolute Beginners</p>
+                            <div class="posted-by">
+                                <span class="channel">Zaio</span>
+                                <div class="views-date">
+                                    <span class="views">2.1M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">3 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="html-css">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/yfoY53QXEnI/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">1:25:20</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #43a047;">T</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">CSS Crash Course For Absolute Beginners</p>
+                            <div class="posted-by">
+                                <span class="channel">Traversy Media</span>
+                                <div class="views-date">
+                                    <span class="views">3.4M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">6 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="javascript">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/hdI2bqOjy3c/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">1:40:30</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #43a047;">T</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">JavaScript Crash Course For Beginners</p>
+                            <div class="posted-by">
+                                <span class="channel">Traversy Media</span>
+                                <div class="views-date">
+                                    <span class="views">5.8M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">5 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="javascript">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/jS4aFq5-91M/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">3:26:42</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #1e88e5;">F</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">JavaScript Programming - Full Course</p>
+                            <div class="posted-by">
+                                <span class="channel">freeCodeCamp.org</span>
+                                <div class="views-date">
+                                    <span class="views">4.2M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">4 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="react">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/SqcY0GlETPk/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">1:19:49</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #00897b;">M</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">React Tutorial for Beginners</p>
+                            <div class="posted-by">
+                                <span class="channel">Programming with Mosh</span>
+                                <div class="views-date">
+                                    <span class="views">7.9M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">2 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="node">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/Oe421EPjeBE/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">8:16:48</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #1e88e5;">F</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">Node.js and Express.js - Full Course</p>
+                            <div class="posted-by">
+                                <span class="channel">freeCodeCamp.org</span>
+                                <div class="views-date">
+                                    <span class="views">3.1M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">4 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="python">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/rfscVS0vtbw/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">4:26:51</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #1e88e5;">F</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">Learn Python - Full Course for Beginners</p>
+                            <div class="posted-by">
+                                <span class="channel">freeCodeCamp.org</span>
+                                <div class="views-date">
+                                    <span class="views">46M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">7 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="git">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/RGOj5yH7evk/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">1:08:29</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #1e88e5;">F</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">Git and GitHub for Beginners - Crash Course</p>
+                            <div class="posted-by">
+                                <span class="channel">freeCodeCamp.org</span>
+                                <div class="views-date">
+                                    <span class="views">4.5M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">3 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="html-css">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/r-uOLxNrNk8/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">13:41</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #8e24aa;">F</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">10 CSS Pro Tips - Code this, NOT that!</p>
+                            <div class="posted-by">
+                                <span class="channel">Fireship</span>
+                                <div class="views-date">
+                                    <span class="views">1.6M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">2 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="html-css">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/G3e-cpL7ofc/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">2:29:46</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #43a047;">S</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">HTML &amp; CSS Full Course - Beginner to Pro</p>
+                            <div class="posted-by">
+                                <span class="channel">SuperSimpleDev</span>
+                                <div class="views-date">
+                                    <span class="views">5.4M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">2 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="javascript">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/EerdGm-ehJQ/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">22:15:57</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #43a047;">S</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">JavaScript Tutorial Full Course - Beginner to Pro</p>
+                            <div class="posted-by">
+                                <span class="channel">SuperSimpleDev</span>
+                                <div class="views-date">
+                                    <span class="views">3.9M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">1 year ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video" data-category="html-css">
+                    <div class="thumbnail">
+                        <img src="https://img.youtube.com/vi/ZxKM3DCV2kE/sddefault.jpg" alt="" class="thumbnail-img">
+                        <span class="duration">10:49</span>
+                    </div>
+                    <div class="details">
+                        <div class="logo">
+                            <span class="logo-img" style="background: #f4511e;">W</span>
+                        </div>
+                        <div class="video-details">
+                            <p class="title">Flexbox CSS In 20 Minutes</p>
+                            <div class="posted-by">
+                                <span class="channel">Web Dev Simplified</span>
+                                <div class="views-date">
+                                    <span class="views">1.2M views</span>
+                                    <span class="dot">•</span>
+                                    <span class="time">5 years ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shows when nothing matches the search -->
+            <div class="no-results" hidden>
+                <span class="material-symbols-outlined">search_off</span>
+                <h3>No results found</h3>
+                <p>Try a different search or remove the filter.</p>
+                <button class="chip active" id="clearFilters">Clear search</button>
+            </div>
+
+            <!-- Shows when the Watch later list is empty -->
+            <div class="no-results" id="watchLaterEmpty" hidden>
+                <span class="material-symbols-outlined">schedule</span>
+                <h3>No videos saved yet</h3>
+                <p>Hover over a video and click the clock to save it for later.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Small popup message for Watch later -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
