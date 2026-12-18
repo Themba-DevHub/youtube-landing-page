@@ -2,7 +2,7 @@
 
 A YouTube homepage clone built for the Zaio Full Stack AI Bootcamp (September 2026) by Themba Mahlangu.
 
-**Live site:** add your Netlify link here
+**Live site:** https://youtube-landing-page-five.vercel.app/
 
 ## Built with
 
